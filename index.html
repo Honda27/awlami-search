@@ -282,6 +282,7 @@ function searchBlogs(toks, gen){
           var title=(e.title&&e.title.$t)||'';
           var raw=(e.summary&&e.summary.$t)||(e.content&&e.content.$t)||'';
           var snip=stripTags(raw).replace(/\s+/g,' ').trim();
+          if(/\.(json|xml|txt|csv)$/i.test(title)||/^[{\[]/.test(snip)) return; // ملفات خام مش نتائج
           if(snip.length>160) snip=snip.slice(0,160)+'…';
           var pub=(e.published&&e.published.$t)||'';
           var dt=''; try{ dt=new Date(pub).toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'}); }catch(err){}
